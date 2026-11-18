@@ -1012,6 +1012,14 @@ nav a[aria-current=location]::after {
   justify-content:flex-start;
   margin-bottom:22px
 }
+.project-cover {
+  display:block;
+  align-self:center;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line);
+  border-radius:9px
+}
 .project-kicker {
   font-size:.75rem;
   letter-spacing:.1em;
@@ -1797,6 +1805,9 @@ details[open] summary span {
   }
   .featured-project .project-actions {
     gap:17px
+  }
+  .project-cover {
+    margin-top:24px
   }
   .project-kicker {
     font-size:.75rem

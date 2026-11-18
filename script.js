@@ -132,19 +132,41 @@
       item.classList.toggle('active', selected);
     });
     let count = 0;
+    let hasUnavailableLinks = false;
     cards.forEach(card => {
       const show = filter === 'all' || card.dataset.categories.split(' ').includes(filter);
       card.hidden = !show;
-      if (show) { card.classList.add('is-visible'); count += 1; }
+      if (show) {
+        card.classList.add('is-visible');
+        count += 1;
+        hasUnavailableLinks ||= Boolean(card.querySelector('.project-links button:disabled'));
+      }
     });
     emptyState.hidden = count !== 0;
-    linkNote.hidden = count === 0;
+    linkNote.hidden = !hasUnavailableLinks;
     filterStatus.textContent = `${count} ${count === 1 ? 'project' : 'projects'}${filter === 'all' ? '' : ` · ${button.textContent}`}`;
     requestAnimationFrame(updateNavigation);
   }));
 
   // 7. Project information. Keep planned architecture separate from completed work.
   const PROJECTS = {
+    yesterday: {
+      title: 'The Other Side of Yesterday',
+      category: 'Virtual reality · Gaming',
+      role: 'Meta VR Start Developer Competition 2026 entry',
+      problem: 'Make a seated story playable with hand tracking, including for players who use one hand.',
+      solution: 'Built a two-chapter story around the Chronowatch. Players turn its wrist-mounted dial to visit a town in two eras, then return to see the outcome of their choice.',
+      features: [
+        'Controller-free point-and-pinch controls with a one-handed mode',
+        'Gaze selection and a large-text option',
+        'Two versions of the same town built through a Blender pipeline'
+      ],
+      stack: 'Unreal Engine 5.8, C++, OpenXR hand tracking, and Blender. Packaged as an Android APK for Meta Quest 3 and 3S.',
+      learning: 'Used automated tests with simulated hands to cover all four story routes. Checked menu and pause interactions in Meta XR Simulator. Physical headset testing is pending.',
+      codeUrl: 'https://github.com/Codergoner/the-other-side-of-yesterday',
+      demoUrl: 'https://github.com/Codergoner/the-other-side-of-yesterday/releases/tag/v0.3.0-competition-code15',
+      demoLabel: 'Quest Release'
+    },
     tradegrid: {
       title: 'TradeGrid — AI Export Documentation Prototype',
       category: 'Prototype venture',
@@ -231,7 +253,7 @@
     addDialogSection('Key features', project.features);
     addDialogSection('Tech stack & implementation', project.stack);
     addDialogSection('What I learned', project.learning);
-    const links = [projectLink('View Code', project.codeUrl), projectLink('View Demo', project.demoUrl)];
+    const links = [projectLink('View Code', project.codeUrl), projectLink(project.demoLabel || 'View Demo', project.demoUrl)];
     links.forEach(link => { link.className = 'button secondary'; if (link.disabled) link.setAttribute('aria-describedby', 'dialog-links-note'); });
     dialogLinks.replaceChildren(...links);
     document.getElementById('dialog-links-note').hidden = Boolean(project.codeUrl && project.demoUrl);
