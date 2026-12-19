@@ -873,7 +873,7 @@ nav a[aria-current=location]::after {
 }
 .project-grid {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:23px
 }
 .project-card {
@@ -2197,4 +2197,20 @@ html {
   .workflow { padding:17px }
   .project-actions,.project-links { flex-wrap:wrap }
   .contact-row a { min-width:0; overflow-wrap:anywhere }
+}
+
+.project-links [data-repo-unavailable] {
+  color:var(--subtle);
+  font-size:.8125rem
+}
+.github-projects-link {
+  margin-top:12px;
+  min-height:44px;
+  overflow-wrap:anywhere
+}
+.project-icon { flex-shrink:0 }
+.project-card { min-width:0 }
+@media(max-width:700px) {
+  .project-links a { display:inline-flex; align-items:center; min-height:44px }
+  .project-links { gap:8px 18px }
 }

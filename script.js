@@ -1,6 +1,6 @@
 /* Chetan Reddy portfolio
    Plain JavaScript, no framework or build step.
-   To publish project links, replace the null values in PROJECTS below with real HTTPS URLs. */
+   Project details use verified repository URLs. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -75,7 +75,7 @@
   window.addEventListener('resize', updateNavigation);
   updateNavigation();
 
-  // 5. Filters. A Data empty state is intentional: no standalone analytics project was supplied.
+  // 5. Filter the project grid and show the matching project count.
   const filters = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('[data-project-card]')];
   const filterStatus = document.getElementById('filter-status');
@@ -96,7 +96,7 @@
       if (show) {
         card.classList.add('is-visible');
         count += 1;
-        hasUnavailableLinks ||= Boolean(card.querySelector('.project-links button:disabled'));
+        hasUnavailableLinks ||= Boolean(card.querySelector('[data-repo-unavailable]'));
       }
     });
     emptyState.hidden = count !== 0;
@@ -125,15 +125,15 @@
       demoLabel: 'Quest Release'
     },
     tradegrid: {
-      title: 'TradeGrid — AI Export Documentation Prototype',
+      title: 'TradeGrid — Export Documentation MVP',
       category: 'Prototype venture',
       role: 'Product Lead & Technical Builder',
       problem: 'Malaysian SMEs exporting into ASEAN face repetitive form-filling, document rework, and uncertainty about country-specific export documentation.',
-      solution: 'Designed a guided product prototype connecting shipment details, document generation, country-aware checklists, and AI-assisted export documentation Q&A.',
-      features: ['Shipment creation workflow', 'Country-aware compliance checklist', 'Commercial invoice and packing-list generation', 'Professional PDF export', 'AI assistant for export documentation questions', 'Secure data-handling and audit-trail concepts for further development'],
-      stack: 'Planned architecture: React front end, FastAPI backend, JSON country rules, document-generation endpoints, and SQLite or in-memory storage. This describes the mapped prototype system, not a deployed production stack.',
-      learning: 'Breaking a business workflow into focused product modules, structuring country rules, planning document generation, and identifying where AI assistance can support a user’s task.',
-      codeUrl: null,
+      solution: 'Built a full-stack prototype with shipment management, traceable export rules, editable evidence status and server-generated invoice and packing list PDFs.',
+      features: ['Shipment creation, editing and deletion with validation', 'Source-linked deterministic export checklist and evidence statuses', 'Commercial invoice and packing list previews and PDF downloads', 'Server-side business validation and atomic JSON storage', 'Mock documentation assistant'],
+      stack: 'React and Vite frontend, Node.js and Express API, deterministic shared Malaysian export rules, and JSON-file persistence.',
+      learning: 'Implementing workflow modules, traceable requirements, server validation and document generation in a full-stack prototype.',
+      codeUrl: 'https://github.com/Codergoner/tradegrid-mvp',
       demoUrl: null
     },
     grocery: {
@@ -159,24 +159,143 @@
       learning: 'Object-oriented design, relational schemas, connecting application logic to a database, and writing queries that support game behavior.',
       codeUrl: null,
       demoUrl: null
+    },
+    "agent-desk": {
+      "title": "TradeGrid Agent Desk",
+      "category": "Hackathon Project",
+      "role": "Open Agentic Web Challenge entry",
+      "problem": "Exporters need to identify which requirements apply to one shipment and make informed decisions about missing evidence.",
+      "solution": "Built a browser-based desk with a shipment form, rules-based checklist, and an agent network that works against the same shipment state.",
+      "features": [
+        "Ten deterministic Malaysian export rules with official source references",
+        "Coordinator, requirements specialist and trade terms specialist agents",
+        "Five structured actions for reading and updating shipment information",
+        "GitHub Pages deployment with a bring-your-own-provider-key runtime"
+      ],
+      "stack": "JavaScript, HTML, CSS, HOCON agent definitions, shared TradeGrid rule engine, and the Cognizant Agentic Web browser runtime.",
+      "learning": "Designing agent actions around a shared application state and deterministic rules. The first build is deployed; live AI-model testing is still pending.",
+      "codeUrl": "https://github.com/Codergoner/tradegrid-agent-desk",
+      "demoUrl": "https://codergoner.github.io/tradegrid-agent-desk/"
+    },
+    "robot-navigation": {
+      "title": "Wall-Following Robot Navigation",
+      "category": "Academic Project",
+      "role": "Sunway University team project · 2026",
+      "problem": "A robot needs to follow walls while avoiding collisions using sensor readings.",
+      "solution": "Co-trained a Python neural network on 5,456 samples from 24 ultrasonic sensors and evaluated the policy in simulation.",
+      "features": [
+        "Sensor-based training data",
+        "Chronological test split with 94.2% accuracy",
+        "Closed-loop navigation in NVIDIA Isaac Sim",
+        "Zero logged collisions in two five-minute simulation runs"
+      ],
+      "stack": "Python, NumPy, neural network inference, and NVIDIA Isaac Sim.",
+      "learning": "Evaluating model performance on sequential data and testing closed-loop navigation under simulated conditions.",
+      "codeUrl": null,
+      "demoUrl": null
+    },
+    "solarclean": {
+      "title": "SolarClean",
+      "category": "Academic Project",
+      "role": "Sunway University team project · 2026",
+      "problem": "Solar-panel cleaning must balance cleaning effectiveness with battery and temperature constraints.",
+      "solution": "Co-developed a 27-rule Mamdani fuzzy controller to adjust brush intensity and robot speed in response to dust, charge and temperature.",
+      "features": [
+        "Fuzzy input variables for dust, battery charge and temperature",
+        "Brush intensity and travel-speed outputs",
+        "27-rule Mamdani inference controller",
+        "Synthetic low-battery and high-temperature shutdown tests"
+      ],
+      "stack": "Python and Mamdani fuzzy inference.",
+      "learning": "Designing control rules for uncertain inputs and testing safety-related shutdown behaviour.",
+      "codeUrl": null,
+      "demoUrl": null
+    },
+    "studentsphere": {
+      "title": "StudentSphere",
+      "category": "Web Application",
+      "role": "Student marketplace prototype",
+      "problem": "Students need a convenient way to discover items, services and opportunities within their community.",
+      "solution": "Developed a web application prototype with marketplace listings, user-facing pages and a Socket.IO chat server.",
+      "features": [
+        "Item and service listings with search and condition filters",
+        "Real-time chat using Socket.IO",
+        "Login, signup and profile pages",
+        "Careers and leaderboard pages"
+      ],
+      "stack": "HTML, CSS, JavaScript, Node.js, Express and Socket.IO.",
+      "learning": "Building connected web experiences and integrating real-time messaging with a static frontend.",
+      "codeUrl": "https://github.com/Codergoner/StudentSphere",
+      "demoUrl": null
+    },
+    "community": {
+      "title": "Community Engagement Platform",
+      "category": "Desktop Prototype",
+      "role": "Object-oriented programming project",
+      "problem": "Agricultural communities need ways to coordinate activities and share knowledge and resources.",
+      "solution": "Implemented a minimal desktop community-platform prototype using object-oriented domain models and JavaFX interfaces.",
+      "features": [
+        "Farmer, volunteer and community-leader roles",
+        "Event and resource management",
+        "Forum interactions and notifications",
+        "Login, signup and dashboard interfaces"
+      ],
+      "stack": "Scala 2.13, JavaFX, FXML, sbt and SQLite JDBC dependency.",
+      "learning": "Applying object-oriented design to role-based workflows and separating domain models from UI controllers.",
+      "codeUrl": "https://github.com/Codergoner/OOP-",
+      "demoUrl": null
+    },
+    "food-dashboard": {
+      "title": "Food & Nutrition Dashboard",
+      "category": "Desktop Application",
+      "role": "Scala desktop development project",
+      "problem": "Users need an organized way to search food items and view nutrition information.",
+      "solution": "Created a desktop application structure with food and user repositories, nutrition filters and role-specific dashboards.",
+      "features": [
+        "Food search by name, category and meal type",
+        "Calorie, protein, fat and carbohydrate filters",
+        "Date selector and food cards",
+        "User and admin dashboards with data repository classes"
+      ],
+      "stack": "Scala 3, ScalaFX, FXML, ScalikeJDBC and H2.",
+      "learning": "Connecting desktop interfaces to repository layers, modeling nutrition data and creating useful filters.",
+      "codeUrl": "https://github.com/Codergoner/friends-op",
+      "demoUrl": null
+    },
+    "resume-portfolio": {
+      "title": "Interactive Résumé Portfolio",
+      "category": "Live Website",
+      "role": "Personal portfolio website",
+      "problem": "Recruiters need quick access to my projects, skills, education, credentials and résumé.",
+      "solution": "Published a responsive static portfolio on GitHub Pages with project details, navigation, dark and light themes and downloadable résumé.",
+      "features": [
+        "Responsive layouts for mobile and desktop",
+        "Category filters and project detail dialogs",
+        "Theme toggle and accessible navigation",
+        "Custom domain and HTTPS",
+        "Downloadable résumé"
+      ],
+      "stack": "HTML, CSS, vanilla JavaScript, and GitHub Pages.",
+      "learning": "Creating a recruiter-focused portfolio and publishing a static site on a custom domain.",
+      "codeUrl": "https://github.com/Codergoner/Resume",
+      "demoUrl": "https://chetanreddy.dev/",
+      "demoLabel": "Visit website"
     }
   };
 
-  // Only real HTTP(S) links are enabled. Missing links remain clearly marked placeholders.
+  // Only render external links that have verified HTTP(S) destinations.
   function projectLink(label, url) {
-    let validUrl = null;
-    try { const parsed = new URL(url); if (['https:', 'http:'].includes(parsed.protocol)) validUrl = parsed.href; } catch (_) {}
-    const element = document.createElement(validUrl ? 'a' : 'button');
+    if (!url) return null;
+    let parsed;
+    try { parsed = new URL(url); } catch (_) { return null; }
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    const element = document.createElement('a');
     element.textContent = `${label} ↗`;
-    if (validUrl) { element.href = validUrl; element.target = '_blank'; element.rel = 'noopener noreferrer'; }
-    else { element.type = 'button'; element.disabled = true; element.title = 'Link not yet available'; }
+    element.href = parsed.href;
+    element.target = '_blank';
+    element.rel = 'noopener noreferrer';
     return element;
   }
-  document.querySelectorAll('[data-project-links]').forEach(container => {
-    const project = PROJECTS[container.dataset.projectLinks];
-    container.replaceChildren(projectLink('View Code', project.codeUrl), projectLink('View Demo', project.demoUrl));
-    container.querySelectorAll('button').forEach(button => button.setAttribute('aria-describedby', 'project-links-note'));
-  });
 
   // 7. Native dialog: focus stays within the open dialog; Escape closes it.
   const dialog = document.getElementById('project-dialog');
@@ -210,10 +329,11 @@
     addDialogSection('Key features', project.features);
     addDialogSection('Tech stack & implementation', project.stack);
     addDialogSection('What I learned', project.learning);
-    const links = [projectLink('View Code', project.codeUrl), projectLink(project.demoLabel || 'View Demo', project.demoUrl)];
-    links.forEach(link => { link.className = 'button secondary'; if (link.disabled) link.setAttribute('aria-describedby', 'dialog-links-note'); });
+    const links = [projectLink('View GitHub', project.codeUrl), projectLink(project.demoLabel || 'View Demo', project.demoUrl)].filter(Boolean);
+    links.forEach(link => { link.className = 'button secondary'; });
     dialogLinks.replaceChildren(...links);
-    document.getElementById('dialog-links-note').hidden = Boolean(project.codeUrl && project.demoUrl);
+    dialogLinks.hidden = links.length === 0;
+    document.getElementById('dialog-links-note').hidden = links.length !== 0;
     dialog.showModal();
     dialog.scrollTop = 0;
     document.body.classList.add('modal-open');
