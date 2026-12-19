@@ -270,7 +270,7 @@ nav a[aria-current=location]::after {
 }
 .hero-grid {
   display:grid;
-  grid-template-columns:1.18fr 1fr;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
   gap:64px;
   align-items:center
 }
@@ -314,18 +314,11 @@ nav a[aria-current=location]::after {
   color:var(--subtle);
   width:100%
 }
-#typed-role {
+.role-interests {
   font-size:1rem;
   font-weight:500;
   color:var(--teal);
-  min-height:1.7em
-}
-.typing-caret {
-  width:1px;
-  height:17px;
-  background:var(--teal);
-  animation:blink 1s steps(1) infinite;
-  margin-left:-7px
+  overflow-wrap:anywhere
 }
 .hero-buttons {
   display:flex;
@@ -515,11 +508,6 @@ nav a[aria-current=location]::after {
     transform:none
   }
 }
-@keyframes blink {
-  50% {
-    opacity:0
-  }
-}
 /* 5. Responsive sizing. */
 @media(max-width:1120px) {
   .wrap {
@@ -536,7 +524,7 @@ nav a[aria-current=location]::after {
   }
   .hero-grid {
     gap:35px;
-    grid-template-columns:1.1fr 1fr
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)
   }
   .hero h1 {
     font-size:3.3rem
@@ -595,7 +583,10 @@ nav a[aria-current=location]::after {
     border:1px solid var(--line);
     border-top:0;
     border-radius:0 0 10px 10px;
-    padding:14px 20px;
+    padding:8px 20px;
+    max-height:calc(100dvh - 74px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
     box-shadow:var(--shadow)
   }
   .js nav.is-open {
@@ -606,14 +597,17 @@ nav a[aria-current=location]::after {
   }
   .js nav a {
     font-size:.9375rem;
-    padding:11px 0
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    padding:10px 0
   }
   .js nav a[aria-current=location]::after {
     display:none
   }
   .hero-grid {
-    grid-template-columns:1fr 1fr;
-    gap:28px
+    grid-template-columns:minmax(0,1fr);
+    gap:32px
   }
   .hero h1 {
     font-size:2.7rem
@@ -667,8 +661,9 @@ nav a[aria-current=location]::after {
     padding-top:40px
   }
   .hero h1 {
-    font-size:clamp(2.45rem,8.8vw,3.4rem);
-    margin-top:20px
+    font-size:clamp(2rem,8.4vw,3.4rem);
+    margin:16px 0 16px;
+    overflow-wrap:anywhere
   }
   .hero h1 span {
     font-size:.92em
@@ -680,11 +675,24 @@ nav a[aria-current=location]::after {
     font-size:.875rem
   }
   .hero-buttons {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     gap:10px
   }
+  .hero-buttons .resume-download {
+    grid-column:1 / -1;
+    justify-content:center
+  }
+  .hero-buttons .button {
+    min-height:48px
+  }
   .hero-contact {
-    width:auto;
-    margin-left:3px
+    display:flex;
+    min-height:48px;
+    align-items:center;
+    justify-content:center;
+    margin:0;
+    width:auto
   }
   .button {
     padding:12px 15px;
@@ -754,8 +762,8 @@ nav a[aria-current=location]::after {
     gap:8px
   }
   .icon-button {
-    width:37px;
-    height:37px
+    width:44px;
+    height:44px
   }
   .opportunity {
     font-size:.9375rem
@@ -1788,7 +1796,8 @@ details[open] summary span {
   }
   .filter {
     font-size:.8125rem;
-    padding:7px 11px
+    min-height:44px;
+    padding:9px 12px
   }
   .project-grid {
     grid-template-columns:1fr;
@@ -2041,21 +2050,18 @@ details[open] summary span {
     font-size:.75rem
   }
 }
-/* Respect reduced-motion preferences, including the JavaScript-driven typing effect. */
+/* Respect reduced-motion preferences for reveals and hover effects. */
 @media(prefers-reduced-motion:reduce) {
   .js-reveal .reveal,.js-reveal .skill-card .skill-chips span {
     opacity:1;
     transform:none
-  }
-  .typing-caret {
-    display:none
   }
   .project-card:hover,.skill-chips span:hover {
     transform:none!important
   }
 }
 @media print {
-  .site-header,.hero-buttons,.hero-bottom,.typing-caret,.filters,.project-actions,.project-links,.links-note,.back-to-top,.footer,.copy-row,dialog {
+  .site-header,.hero-buttons,.hero-bottom,.filters,.project-actions,.project-links,.links-note,.back-to-top,.footer,.copy-row,dialog {
     display:none!important
   }
   body {
@@ -2160,26 +2166,6 @@ details[open] summary span {
     border-color:#ccc
   }
 }
-/* A small pause control makes the rotating text optional for every visitor. */
-#typing-toggle {
-  font-size:.75rem;
-  line-height:1.5;
-  color:var(--subtle);
-  background:none;
-  border:0;
-  border-bottom:1px solid var(--line);
-  padding:0;
-  margin-left:8px
-}
-#typing-toggle:hover {
-  color:var(--accent)
-}
-#typing-toggle[hidden] {
-  display:none
-}
-.typing-paused .typing-caret {
-  display:none
-}
 .modal-open {
   overflow:hidden
 }
@@ -2191,4 +2177,24 @@ html {
 }
 .project-card:hover .project-links a {
   color:var(--text)
+}
+
+/* Compact phones: keep navigation, cards and touch targets within the viewport. */
+@media(max-width:400px) {
+  .wrap { width:calc(100% - 32px) }
+  .nav-wrap { gap:8px }
+  .brand { gap:7px }
+  .brand-mark { flex-shrink:0 }
+  .nav-actions { gap:6px }
+  .hero-buttons .secondary { padding-inline:8px; gap:6px; white-space:nowrap }
+  .dashboard-heading { flex-wrap:wrap; gap:5px }
+  .profile-dashboard,.project-card,.skill-card,.cert-card,.contact-card,.education-card,.case-detail { padding:18px }
+  .focus-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px }
+  .focus-grid>div { padding:11px; min-width:0 }
+  .focus-grid h3 { font-size:.875rem; overflow-wrap:anywhere }
+  .dashboard-footer { gap:12px }
+  .dashboard-footer>div { flex-direction:column; gap:2px }
+  .workflow { padding:17px }
+  .project-actions,.project-links { flex-wrap:wrap }
+  .contact-row a { min-width:0; overflow-wrap:anywhere }
 }

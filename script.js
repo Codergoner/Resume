@@ -40,50 +40,7 @@
   });
   mobileLayout.addEventListener('change', () => setMenu(false));
 
-  // 3. A slow typing effect, with a pause control and a static reduced-motion alternative.
-  const roles = ['Software Engineering Intern', 'Data Analytics Intern', 'AI Product Builder', 'Full-Stack Developer'];
-  const roleText = document.getElementById('typed-role');
-  const typingButton = document.getElementById('typing-toggle');
-  let typingTimer;
-  let roleIndex = 0;
-  let characterIndex = roles[0].length;
-  let deleting = true;
-  let typingPaused = false;
-  function queueTyping(delay) { typingTimer = setTimeout(typeNext, delay); }
-  function typeNext() {
-    if (typingPaused || reducedMotion.matches || document.hidden) return;
-    const phrase = roles[roleIndex];
-    characterIndex += deleting ? -1 : 1;
-    roleText.textContent = phrase.slice(0, characterIndex);
-    if (!deleting && characterIndex === phrase.length) { deleting = true; queueTyping(2600); }
-    else if (deleting && characterIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; queueTyping(450); }
-    else queueTyping(deleting ? 45 : 85);
-  }
-  function restartTyping() {
-    clearTimeout(typingTimer);
-    typingButton.hidden = reducedMotion.matches;
-    root.classList.toggle('typing-paused', typingPaused || reducedMotion.matches);
-    if (reducedMotion.matches) { roleText.textContent = 'Software · Data · AI · Full-Stack'; return; }
-    if (!typingPaused && !document.hidden) {
-      roleText.textContent = roles[roleIndex];
-      characterIndex = roles[roleIndex].length;
-      deleting = true;
-      queueTyping(2800);
-    }
-  }
-  typingButton.addEventListener('click', () => {
-    typingPaused = !typingPaused;
-    typingButton.textContent = typingPaused ? 'Resume' : 'Pause';
-    typingButton.setAttribute('aria-pressed', String(typingPaused));
-    typingButton.setAttribute('aria-label', `${typingPaused ? 'Resume' : 'Pause'} rotating role titles`);
-    if (typingPaused) roleText.textContent = roles[roleIndex];
-    restartTyping();
-  });
-  reducedMotion.addEventListener('change', restartTyping);
-  document.addEventListener('visibilitychange', restartTyping);
-  restartTyping();
-
-  // 4. Scroll reveals. Content stays visible when JavaScript or observers are unavailable.
+  // 3. Scroll reveals. Content stays visible when JavaScript or observers are unavailable.
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     root.classList.add('js-reveal');
@@ -95,7 +52,7 @@
     revealElements.forEach(element => revealObserver.observe(element));
   } else revealElements.forEach(element => element.classList.add('is-visible'));
 
-  // 5. Active navigation and back-to-top visibility are updated once per animation frame.
+  // 4. Active navigation and back-to-top visibility are updated once per animation frame.
   const navLinks = [...navigation.querySelectorAll('a')];
   const navSections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
   const backToTop = document.getElementById('back-to-top');
@@ -118,7 +75,7 @@
   window.addEventListener('resize', updateNavigation);
   updateNavigation();
 
-  // 6. Filters. A Data empty state is intentional: no standalone analytics project was supplied.
+  // 5. Filters. A Data empty state is intentional: no standalone analytics project was supplied.
   const filters = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('[data-project-card]')];
   const filterStatus = document.getElementById('filter-status');
@@ -148,7 +105,7 @@
     requestAnimationFrame(updateNavigation);
   }));
 
-  // 7. Project information. Keep planned architecture separate from completed work.
+  // 6. Project information. Keep planned architecture separate from completed work.
   const PROJECTS = {
     yesterday: {
       title: 'The Other Side of Yesterday',
@@ -221,7 +178,7 @@
     container.querySelectorAll('button').forEach(button => button.setAttribute('aria-describedby', 'project-links-note'));
   });
 
-  // 8. Native dialog: focus stays within the open dialog; Escape closes it.
+  // 7. Native dialog: focus stays within the open dialog; Escape closes it.
   const dialog = document.getElementById('project-dialog');
   const dialogTitle = document.getElementById('dialog-title');
   const dialogContent = document.getElementById('dialog-content');
@@ -273,7 +230,7 @@
     if (previousFocus?.isConnected) previousFocus.focus();
   });
 
-  // 9. Real resume download, with brief visual feedback (no analytics or tracking).
+  // 8. Real resume download, with brief visual feedback (no analytics or tracking).
   document.querySelectorAll('.resume-download').forEach(link => {
     const label = link.querySelector('.button-label');
     const originalLabel = label.textContent;
@@ -285,7 +242,7 @@
     });
   });
 
-  // 10. Clipboard feedback. The email remains selectable if clipboard access is blocked.
+  // 9. Clipboard feedback. The email remains selectable if clipboard access is blocked.
   const copyButton = document.getElementById('copy-email');
   const copyStatus = document.getElementById('copy-status');
   let copyTimer;

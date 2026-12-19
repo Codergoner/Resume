@@ -4,7 +4,7 @@ Interactive resume website for Chetan Reddy Reddappagari, a Computer Science stu
 
 ## Website
 
-[**Open the live portfolio**](https://codergoner.github.io/Resume/)
+[**Open the live portfolio**](https://chetanreddy.dev/)
 
 Public website — no sign-in or installation required. GitHub Pages publishes the `main` branch from the repository root.
 
