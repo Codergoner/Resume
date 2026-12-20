@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163f35">
+  <meta name="description" content="Try Chetan Reddy's grocery storefront portfolio recreation. Browse products, build a cart, and try a simulated checkout.">
+  <title>Fresh Market · Grocery Demo | Chetan Reddy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23163f35'/%3E%3Ctext x='24' y='33' font-size='30' text-anchor='middle' fill='white' font-family='Arial'%3Ef%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="grocery.css">
+  <script type="module" src="grocery.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to products</a>
+  <div class="demo-bar"><a href="../../#projects">Chetan Reddy / Portfolio</a><span>INTERACTIVE RECREATION · NO REAL ORDERS</span><a href="../elemental-arena/">Try the elemental arena</a></div>
+  <header class="store-header wrapper">
+    <a href="./" class="brand" aria-label="Fresh Market home"><span class="brand-icon">f.</span>fresh<span>market</span></a>
+    <p>Good food. Everyday essentials.</p>
+    <a class="bag-button" href="#cart">Your basket <span id="basket-count">0</span></a>
+  </header>
+  <main class="wrapper">
+    <section class="intro" aria-labelledby="shop-title">
+      <div><p class="eyebrow">THE EVERYDAY EDIT</p><h1>A little fresh goes a long way.</h1><p>Pick your favourites. Build your basket. Try a sample checkout.</p></div>
+      <div class="delivery-note"><strong>RM 50</strong><span>Free delivery from RM 50<br>or choose free pickup.</span></div>
+    </section>
+    <div class="shop-layout">
+      <section id="catalog" aria-label="Product catalog">
+        <div class="catalog-tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search the market" aria-label="Search products" maxlength="80"></label><label class="sort-label">Sort by<select id="sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div>
+        <div class="catalog-heading"><div class="categories" role="group" aria-label="Product categories"><button class="active" data-category="all" aria-pressed="true">All essentials</button><button data-category="Fruit" aria-pressed="false">Fruit</button><button data-category="Vegetables" aria-pressed="false">Vegetables</button><button data-category="Dairy & eggs" aria-pressed="false">Dairy & eggs</button></div><p id="result-count" role="status">6 products</p></div>
+        <div id="products" class="product-grid"></div>
+        <div id="empty" class="empty" hidden><h2>No products found.</h2><p>Try a different name or category.</p><button id="reset-search" class="secondary">Reset filters</button></div>
+      </section>
+      <aside id="cart" class="cart" aria-labelledby="cart-title">
+        <div class="cart-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cart-title">The basket</h2></div><span id="cart-item-count">0 items</span></div>
+        <div id="cart-lines"></div>
+        <fieldset class="fulfilment"><legend>How would you like it?</legend><label><input type="radio" name="fulfilment" value="delivery" checked> Delivery</label><label><input type="radio" name="fulfilment" value="pickup"> Pickup</label></fieldset>
+        <div class="delivery-progress"><p id="delivery-message"></p><progress id="delivery-progress" value="0" max="5000" aria-label="Progress toward free delivery"></progress></div>
+        <dl class="totals"><div><dt>Subtotal</dt><dd id="subtotal">RM 0.00</dd></div><div><dt id="delivery-label">Delivery</dt><dd id="delivery-total">RM 0.00</dd></div><div class="grand-total"><dt>Total</dt><dd id="total">RM 0.00</dd></div></dl>
+        <button class="primary checkout" id="checkout" disabled>Try checkout</button>
+        <p class="cart-note">Sample prices. No payment or delivery.<br>Your basket is saved only in this browser.</p>
+      </aside>
+    </div>
+    <section class="about-demo"><span>ABOUT THIS DEMO</span><p>A new HTML, CSS, and JavaScript recreation based on my Grocery Website project description. It demonstrates category filtering, cart state, quantity validation, and a simulated checkout—not the original project source or a live shop.</p></section>
+  </main>
+  <footer class="wrapper"><span>Fresh Market / Portfolio demo</span><a href="../../#projects">Back to all projects</a></footer>
+  <dialog id="checkout-dialog" aria-labelledby="checkout-title"><button class="close" aria-label="Close checkout">×</button><p class="eyebrow">DEMO CHECKOUT</p><h2 id="checkout-title">Review your basket.</h2><p>No account, payment, or personal details needed. This is a local simulation.</p><div id="checkout-summary"></div><button id="confirm-order" class="primary">Complete simulated order</button><button class="secondary close-checkout">Keep shopping</button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Enable JavaScript to try the interactive store demo.</p></noscript>
+</body>
+</html>
