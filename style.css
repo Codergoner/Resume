@@ -2,41 +2,45 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
 :root {
   color-scheme:dark;
-  --bg:#0b1525;
-  --surface:#101e32;
-  --card:#15243a;
-  --card-hover:#192c46;
-  --text:#edf2fa;
-  --muted:#a7b6ca;
-  --subtle:#8fa0b7;
-  --line:#293a52;
-  --accent:#82b3ff;
-  --teal:#72cbbb;
-  --button:#3269ba;
-  --button-hover:#3572c8;
-  --chip:#1c304a;
-  --header:rgba(11,21,37,.95);
-  --shadow:0 18px 50px rgba(0,0,0,.14);
+  --bg:#3b1020;
+  --surface:#451626;
+  --card:#4f1c2d;
+  --card-hover:#5b2437;
+  --text:#fff4f5;
+  --muted:#e2cbd1;
+  --subtle:#cdb0ba;
+  --line:#784455;
+  --accent:#f5bbcd;
+  --teal:#e4c994;
+  --button:#a83756;
+  --button-hover:#b63c5d;
+  --chip:#61263c;
+  --header:rgba(43,10,24,.96);
+  --hero-glow:rgba(161,48,84,.24);
+  --button-shadow:rgba(31,4,15,.28);
+  --shadow:0 18px 50px rgba(30,3,15,.28);
   --font:'Inter',Arial,sans-serif;
   --heading:'Manrope',Arial,sans-serif
 }
 :root[data-theme=light] {
   color-scheme:light;
-  --bg:#fff;
-  --surface:#f3f6fb;
-  --card:#fff;
-  --card-hover:#f8faff;
-  --text:#15273f;
-  --muted:#53637a;
-  --subtle:#5a6b82;
-  --line:#dce4ef;
-  --accent:#2c61a6;
-  --teal:#177e74;
-  --button:#285faf;
-  --button-hover:#1f529b;
-  --chip:#eaf0f9;
-  --header:rgba(255,255,255,.96);
-  --shadow:0 15px 45px rgba(29,59,96,.08)
+  --bg:#fffaf9;
+  --surface:#f8edef;
+  --card:#fffdfc;
+  --card-hover:#fff4f5;
+  --text:#3b1423;
+  --muted:#6c4b56;
+  --subtle:#765460;
+  --line:#e3c9d0;
+  --accent:#892944;
+  --teal:#765018;
+  --button:#902c49;
+  --button-hover:#74223b;
+  --chip:#f5e1e7;
+  --header:rgba(255,250,249,.96);
+  --hero-glow:rgba(166,53,86,.08);
+  --button-shadow:rgba(110,27,52,.14);
+  --shadow:0 15px 45px rgba(83,22,46,.08)
 }
 /* 2. Base, accessibility, and shared components. */
 * {
@@ -77,7 +81,7 @@ button,a {
   transition:background .2s,border-color .2s,color .2s,transform .2s
 }
 ::selection {
-  background:#386eb2;
+  background:var(--button);
   color:#fff
 }
 :focus-visible {
@@ -161,7 +165,7 @@ button,a {
   background:var(--button-hover);
   border-color:var(--button-hover);
   transform:translateY(-2px);
-  box-shadow:0 5px 18px #285fad25
+  box-shadow:0 5px 18px var(--button-shadow)
 }
 .secondary {
   color:var(--text);
@@ -265,7 +269,7 @@ nav a[aria-current=location]::after {
 }
 /* 4. Hero and the profile dashboard. */
 .hero {
-  background:radial-gradient(ellipse at 84% 35%,rgba(37,88,143,.16),transparent 48%),var(--bg);
+  background:radial-gradient(ellipse at 84% 35%,var(--hero-glow),transparent 48%),var(--bg);
   padding-top:76px
 }
 .hero-grid {
@@ -1556,7 +1560,7 @@ details[open] summary span {
   box-shadow:var(--shadow)
 }
 .project-dialog::backdrop {
-  background:rgba(2,8,18,.72);
+  background:rgba(29,4,15,.72);
   backdrop-filter:blur(5px)
 }
 .dialog-inner {
@@ -2084,7 +2088,7 @@ details[open] summary span {
     font-size:28pt
   }
   .hero h1 span,.eyebrow,.role-line,.opportunity {
-    color:#24466a
+    color:#7d2945
   }
   .hero-description,.professional-headline,.about-lead,.project-description {
     font-size:10pt;
