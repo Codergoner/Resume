@@ -13,7 +13,7 @@
     const next = theme === 'light' ? 'light' : 'dark';
     root.dataset.theme = next;
     themeButton.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
-    document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#3b1020' : '#fffaf9';
+    document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#35101e' : '#fcf7f2';
   }
   try { applyTheme(localStorage.getItem('chetan-portfolio-theme')); } catch (_) { applyTheme('dark'); }
   themeButton.addEventListener('click', () => {
