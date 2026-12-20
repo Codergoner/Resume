@@ -143,10 +143,11 @@
       problem: 'A grocery storefront needs clear product organization and a straightforward path from browsing to the shopping cart.',
       solution: 'Built a responsive e-commerce front end with category layouts, navigation, and shopping-cart interactions. Collaborated with a three-member team on backend database integration.',
       features: ['Product category layout across 20+ categories', 'Responsive interfaces for different screen sizes', 'Product browsing and clear navigation', 'Shopping-cart interaction flow', 'Front-end pages connected to database functionality through teamwork'],
-      stack: 'HTML, CSS, and JavaScript. Backend database integration was part of the team project; the backend technology is not specified in the resume.',
+      stack: 'HTML, CSS, and JavaScript. Backend database integration was part of the team project; the backend technology is not specified in the resume. A separate portfolio browser demo provides a six-product catalog, filters, shopping-basket logic and simulated checkout.',
       learning: 'Responsive layout design, DOM interactions, organizing an e-commerce interface, and coordinating front-end integration with a team.',
-      codeUrl: null,
-      demoUrl: null
+      codeUrl: 'https://github.com/Codergoner/Resume/tree/main/demos/grocery',
+      codeLabel: 'View Demo Code',
+      demoUrl: 'https://chetanreddy.dev/demos/grocery/'
     },
     pokemon: {
       title: 'Pokémon Ga-Ole Mini Game',
@@ -155,10 +156,11 @@
       problem: 'Game mechanics need a structured way to store and retrieve Pokémon attributes, power levels, and evolution information.',
       solution: 'Developed a Java mini game with MySQL database integration, connecting object-oriented game logic to query-based mechanics.',
       features: ['Pokémon attributes, power-level, and evolution data storage', 'MySQL database integration', 'Object-oriented game logic', 'Queries that support game mechanics', 'Schema and query optimization'],
-      stack: 'Java, MySQL, and SQL.',
+      stack: 'Java, MySQL, and SQL. A separate browser demo uses original elemental characters and JavaScript to demonstrate turn-based combat with structured data.',
       learning: 'Object-oriented design, relational schemas, connecting application logic to a database, and writing queries that support game behavior.',
-      codeUrl: null,
-      demoUrl: null
+      codeUrl: 'https://github.com/Codergoner/Resume/tree/main/demos/elemental-arena',
+      codeLabel: 'View Demo Code',
+      demoUrl: 'https://chetanreddy.dev/demos/elemental-arena/'
     },
     "agent-desk": {
       "title": "TradeGrid Agent Desk",
@@ -191,7 +193,7 @@
       ],
       "stack": "Python, NumPy, neural network inference, and NVIDIA Isaac Sim.",
       "learning": "Evaluating model performance on sequential data and testing closed-loop navigation under simulated conditions.",
-      "codeUrl": null,
+      "codeUrl": "https://github.com/Codergoner/Resume/tree/main/projects/wall-following-robot",
       "demoUrl": null
     },
     "solarclean": {
@@ -208,7 +210,8 @@
       ],
       "stack": "Python and Mamdani fuzzy inference.",
       "learning": "Designing control rules for uncertain inputs and testing safety-related shutdown behaviour.",
-      "codeUrl": null,
+      "codeUrl": "https://github.com/Codergoner/solarclean-isaac-sim",
+      "codeLabel": "View Code",
       "demoUrl": null
     },
     "studentsphere": {
@@ -290,7 +293,7 @@
     try { parsed = new URL(url); } catch (_) { return null; }
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
     const element = document.createElement('a');
-    element.textContent = `${label} ↗`;
+    element.textContent = label;
     element.href = parsed.href;
     element.target = '_blank';
     element.rel = 'noopener noreferrer';
@@ -329,7 +332,7 @@
     addDialogSection('Key features', project.features);
     addDialogSection('Tech stack & implementation', project.stack);
     addDialogSection('What I learned', project.learning);
-    const links = [projectLink('View GitHub', project.codeUrl), projectLink(project.demoLabel || 'View Demo', project.demoUrl)].filter(Boolean);
+    const links = [projectLink(project.codeLabel || 'View Code', project.codeUrl), projectLink(project.demoLabel || 'View Demo', project.demoUrl)].filter(Boolean);
     links.forEach(link => { link.className = 'button secondary'; });
     dialogLinks.replaceChildren(...links);
     dialogLinks.hidden = links.length === 0;
