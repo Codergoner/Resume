@@ -3,35 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#121c30">
-  <meta name="description" content="An interactive original elemental battle demonstration of data-driven game mechanics.">
-  <title>Elemental Mini Arena · Browser Demo | Chetan Reddy</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231b2943'/%3E%3Ccircle cx='24' cy='24' r='13' stroke='%23a5bffc' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#11151e">
+  <meta name="description" content="Play an original elemental battle game with six character forms, turn-based combat and evolution.">
+  <title>Elemental Arena · Browser Demo | Chetan Reddy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2311151e'/%3E%3Cpath d='M24 7 41 24 24 41 7 24Z' fill='none' stroke='%23e8c796' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23e8c796'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="battle.css">
+  <link rel="preload" as="image" href="portraits/grove.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="portraits/flare.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="portraits/surge.webp" fetchpriority="low">
   <script type="module" src="battle.js"></script>
 </head>
 <body>
   <a class="skip" href="#arena">Skip to battle arena</a>
-  <div class="demo-bar"><a href="../../#projects">Chetan Reddy / Portfolio</a><span>INTERACTIVE BROWSER DEMO</span><a href="../grocery/">Try the grocery demo</a></div>
-  <header class="wrapper game-header"><div class="game-brand"><span class="mark" aria-hidden="true">◈</span><div><p>ELEMENTAL STRATEGY</p><h1>Mini Arena<span>.</span></h1></div></div><div class="session-badge"><span>YOUR PROGRESS</span><strong id="total-wins">0 wins</strong></div></header>
+  <div class="demo-bar">
+    <a href="../../#projects">Chetan Reddy / Portfolio</a>
+    <span>INTERACTIVE BROWSER DEMO</span>
+    <a href="../grocery/">Try the grocery demo</a>
+  </div>
+  <header class="wrapper game-header">
+    <div class="game-brand">
+      <span class="mark" aria-hidden="true">EA</span>
+      <div><h1>Elemental Arena</h1><p>Turn-based combat and character evolution</p></div>
+    </div>
+    <div class="session-badge"><span>YOUR PROGRESS</span><strong id="total-wins">0 wins</strong></div>
+  </header>
   <main class="wrapper">
     <div class="game-layout">
-      <aside class="partner-panel" aria-labelledby="partner-heading"><p class="eyebrow">01 / PICK YOUR PARTNER</p><h2 id="partner-heading">Three types.<br>Your strategy.</h2><p class="panel-description">Choose a partner, then start a turn-based battle.</p><div id="roster" class="roster" role="group" aria-label="Choose your partner"></div><div class="evolution-progress"><div><strong id="evolution-name">Evolution progress</strong><span id="evolution-count">0 / 2 wins</span></div><progress id="evolution-meter" value="0" max="2" aria-label="Wins toward evolution"></progress><p id="evolution-hint">Win twice with this partner to evolve it.</p></div><p class="local-note">Wins are saved only in this browser.<br>Demo stats and rules are simplified.</p></aside>
-      <section id="arena" class="arena" aria-labelledby="arena-title">
-        <div class="arena-top"><div><span class="eyebrow">02 / THE BATTLEFIELD</span><h2 id="arena-title">Ready when you are.</h2></div><span id="round-label" class="round-label">PRACTICE ARENA</span></div>
-        <div class="battlefield">
-          <article class="fighter player" aria-label="Your partner"><div class="fighter-info"><span class="fighter-label">YOUR PARTNER</span><div><h3 id="player-name">Sprout</h3><span id="player-type" class="type-badge">Grass</span></div><p id="player-stats"></p><div class="hp-label"><span>HP</span><strong id="player-hp-label"></strong></div><progress id="player-hp" max="90" value="90" aria-label="Your partner health"></progress></div><div id="player-art" class="creature element-token grass" aria-hidden="true">✦</div><span id="player-energy" class="energy-label">Energy 3 / 3</span></article>
-          <span class="versus" aria-hidden="true">VS</span>
-          <article class="fighter opponent" aria-label="Opponent"><div class="fighter-info"><span class="fighter-label">TRAINING OPPONENT</span><div><h3 id="opponent-name">Ripple</h3><span id="opponent-type" class="type-badge">Water</span></div><p id="opponent-stats"></p><div class="hp-label"><span>HP</span><strong id="opponent-hp-label"></strong></div><progress id="opponent-hp" max="90" value="90" aria-label="Opponent health"></progress></div><div id="opponent-art" class="creature element-token water" aria-hidden="true">◆</div><span id="opponent-energy" class="energy-label">Energy 3 / 3</span></article>
+      <aside class="partner-panel" aria-labelledby="partner-heading">
+        <h2 id="partner-heading">Choose your partner</h2>
+        <p class="panel-description">Select an element to enter the arena.</p>
+        <div id="roster" class="roster" role="group" aria-label="Choose your partner"></div>
+        <div class="evolution-progress">
+          <div><strong id="evolution-name">Evolution progress</strong><span id="evolution-count">0 / 2 wins</span></div>
+          <progress id="evolution-meter" value="0" max="2" aria-label="Wins toward evolution"></progress>
+          <p id="evolution-hint">Win twice with this partner to evolve it.</p>
         </div>
-        <div class="control-panel"><div class="battle-message" role="status" aria-live="polite"><span id="status-label">MAKE YOUR MOVE</span><p id="battle-status">Select your partner and start a battle.</p></div><div id="start-controls"><button id="start-battle" class="primary">Start battle</button><p>Every move takes one turn. Your opponent responds automatically.</p></div><div id="moves" class="moves" hidden><button data-move="strike"><strong>Strike</strong><span>Steady damage · +1 energy</span></button><button data-move="elemental" class="elemental"><strong id="elemental-name">Vine Burst</strong><span>Type advantage · costs 2 energy</span></button><button data-move="guard"><strong>Guard</strong><span>Half incoming damage · +1 energy</span></button><button data-move="heal"><strong>Recover</strong><span id="heal-count">Heal 24 HP · 2 uses</span></button></div><div id="end-controls" hidden><button id="next-battle" class="primary">Next battle</button></div><button id="change-partner" class="text-button" hidden>Change partner / leave battle</button></div>
+      </aside>
+      <section id="arena" class="arena" aria-labelledby="arena-title" data-element="grass">
+        <div class="arena-top">
+          <div><p class="eyebrow">THE BATTLEFIELD</p><h2 id="arena-title">Ready when you are.</h2></div>
+          <span id="round-label" class="round-label">PRACTICE ARENA</span>
+        </div>
+        <div class="battlefield">
+          <article class="fighter player" aria-label="Your partner" data-element="grass">
+            <div class="fighter-info">
+              <span class="fighter-label">YOUR PARTNER</span>
+              <div class="fighter-name"><h3 id="player-name">Sprout</h3><span id="player-type" class="type-badge grass">Grass</span></div>
+              <p id="player-stats"></p>
+              <div class="hp-label"><span>HP</span><strong id="player-hp-label"></strong></div>
+              <progress id="player-hp" max="94" value="94" aria-label="Your partner health"></progress>
+            </div>
+            <div class="portrait-stage"><img id="player-art" class="creature" src="portraits/sprout.webp" alt="" width="420" height="394" decoding="async"></div>
+            <span id="player-energy" class="energy-label">Energy 3 / 3</span>
+          </article>
+          <span class="versus" aria-hidden="true">VS</span>
+          <article class="fighter opponent" aria-label="Opponent" data-element="water">
+            <div class="fighter-info">
+              <span class="fighter-label">TRAINING OPPONENT</span>
+              <div class="fighter-name"><h3 id="opponent-name">Ripple</h3><span id="opponent-type" class="type-badge water">Water</span></div>
+              <p id="opponent-stats"></p>
+              <div class="hp-label"><span>HP</span><strong id="opponent-hp-label"></strong></div>
+              <progress id="opponent-hp" max="100" value="100" aria-label="Opponent health"></progress>
+            </div>
+            <div class="portrait-stage"><img id="opponent-art" class="creature" src="portraits/ripple.webp" alt="" width="420" height="394" decoding="async"></div>
+            <span id="opponent-energy" class="energy-label">Energy 3 / 3</span>
+          </article>
+        </div>
+        <div class="control-panel">
+          <div class="battle-message" role="status" aria-live="polite"><span id="status-label">MAKE YOUR MOVE</span><p id="battle-status">Select your partner and start a battle.</p></div>
+          <div id="start-controls"><button id="start-battle" class="primary">Start battle</button><p>Each move takes one turn. Your rival responds automatically.</p></div>
+          <div id="moves" class="moves" hidden>
+            <button data-move="strike"><span class="move-icon" aria-hidden="true">✦</span><strong>Strike</strong><span>Steady damage · +1 energy</span></button>
+            <button data-move="elemental" class="elemental"><span class="move-icon" aria-hidden="true">◆</span><strong id="elemental-name">Vine Burst</strong><span>Type advantage · costs 2 energy</span></button>
+            <button data-move="guard"><span class="move-icon" aria-hidden="true">◉</span><strong>Guard</strong><span>Half incoming damage · +1 energy</span></button>
+            <button data-move="heal"><span class="move-icon" aria-hidden="true">+</span><strong>Recover</strong><span id="heal-count">Heal 24 HP · 2 uses</span></button>
+          </div>
+          <div id="end-controls" hidden><button id="next-battle" class="primary">Next battle</button></div>
+          <button id="change-partner" class="text-button" hidden>Change partner / leave battle</button>
+        </div>
       </section>
     </div>
-    <div class="details-grid"><section class="battle-log" aria-labelledby="log-title"><div class="section-heading"><h2 id="log-title">Battle log</h2><span id="turn-count">0 TURNS</span></div><ol id="log"><li class="log-empty">Your battle story will appear here.</li></ol></section><section class="rules" aria-labelledby="rules-title"><h2 id="rules-title">Know your advantage.</h2><div class="type-cycle"><span class="type-badge fire">Fire beats Grass</span><span class="type-badge grass">Grass beats Water</span><span class="type-badge water">Water beats Fire</span></div><p>Elemental moves deal <strong>1.5×</strong> damage against a weaker type and <strong>0.75×</strong> against a stronger one. Strike and Guard recharge energy. Recover is limited to two uses per battle.</p><p>Two wins evolve your partner and increase its stats. HP and energy reset for each new battle.</p></section></div>
-    <details class="data-panel"><summary>Explore the character data</summary><p>The six fictional character records demonstrate how game mechanics can use structured data. This browser demo uses JavaScript rather than the coursework’s Java and MySQL stack.</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>Type</th><th>HP</th><th>Attack</th><th>Defense</th><th>Evolution</th></tr></thead><tbody id="character-data"></tbody></table></div></details>
-    <p class="demo-disclaimer">Original browser-based demonstration of turn-based combat and character records, developed for the portfolio. The academic mini-game used Java and MySQL; this independent demo uses JavaScript and local data, with original elemental characters and custom rules.</p>
+    <div class="details-grid">
+      <section class="battle-log" aria-labelledby="log-title">
+        <div class="section-heading"><h2 id="log-title">Battle log</h2><span id="turn-count">0 TURNS</span></div>
+        <ol id="log"><li class="log-empty">Your battle story will appear here.</li></ol>
+      </section>
+      <section class="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">Know your advantage</h2>
+        <div class="type-cycle"><span class="type-badge fire">Fire beats Grass</span><span class="type-badge grass">Grass beats Water</span><span class="type-badge water">Water beats Fire</span></div>
+        <p>Elemental moves deal <strong>1.5×</strong> damage against a weaker type and <strong>0.75×</strong> against a stronger one. Strike and Guard recharge energy. Recover is limited to two uses per battle.</p>
+        <p>Two wins evolve your partner and increase its stats. HP and energy reset for each new battle.</p>
+      </section>
+    </div>
+    <details class="data-panel">
+      <summary>Explore the character data</summary>
+      <p>The six fictional character records demonstrate how game mechanics can use structured data. This browser demo uses JavaScript rather than the coursework’s Java and MySQL stack.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Character statistics"><table><thead><tr><th>Name</th><th>Type</th><th>HP</th><th>Attack</th><th>Defense</th><th>Evolution</th></tr></thead><tbody id="character-data"></tbody></table></div>
+    </details>
+    <p class="demo-disclaimer">Original browser-based demonstration of turn-based combat and character records, developed for the portfolio. The academic mini-game used Java and MySQL. This independent demo uses JavaScript, local data, original illustrated elemental characters and custom rules. Your progress is saved only in this browser.</p>
   </main>
-  <footer class="wrapper"><span>Mini Arena / Browser game demo</span><a href="../../#projects">Back to all projects</a></footer>
+  <footer class="wrapper"><span>Elemental Arena / Browser game demo</span><a href="../../#projects">Back to all projects</a></footer>
   <noscript><p class="noscript">Enable JavaScript to play this browser demo.</p></noscript>
 </body>
 </html>

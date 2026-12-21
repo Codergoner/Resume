@@ -1501,9 +1501,6 @@ details[open] summary span {
 .contact-row a:hover {
   color:var(--accent)
 }
-.contact-row a span {
-  color:var(--accent)
-}
 .copy-row {
   display:flex;
   align-items:center;
@@ -2020,7 +2017,11 @@ details[open] summary span {
   }
   .contact-row a {
     font-size:.875rem;
-    gap:10px
+    gap:10px;
+    min-height:44px
+  }
+  .copy-row button,.footer .resume-download {
+    min-height:44px
   }
   .contact-row>span {
     font-size:.75rem
